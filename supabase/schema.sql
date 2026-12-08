@@ -49,5 +49,74 @@ BEGIN
     RETURN NEW;
 END $$;
 
+ALTER TABLE actions_give_tools ENABLE ROW LEVEL SECURITY;
+ALTER TABLE technicians ENABLE ROW LEVEL SECURITY;
+ALTER TABLE tools ENABLE ROW LEVEL SECURITY;
+ALTER TABLE suppliers ENABLE ROW LEVEL SECURITY;
+
 CREATE TRIGGER trg_give_tool BEFORE INSERT ON actions_give_tools
     FOR EACH ROW EXECUTE FUNCTION give_tool();
+
+CREATE POLICY "lister les outils"
+    ON tools FOR SELECT
+    to authenticated
+    USING (true);
+
+CREATE POLICY "ajouter outil"
+    ON tools FOR INSERT
+    to authenticated
+    WITH CHECK (true);
+
+CREATE POLICY "modifier outil"
+    ON tools FOR UPDATE
+    to authenticated
+    USING (true)
+    WITH CHECK (true);
+
+CREATE POLICY "lire des ligne dans give to"
+    ON actions_give_tools FOR SELECT
+    to authenticated
+     USING (true);
+
+CREATE POLICY "Creer des ligne dans give to"
+    ON actions_give_tools FOR INSERT
+    to authenticated
+    WITH CHECK (true);
+
+CREATE POLICY "Lister les techniciens"
+    ON technicians FOR SELECT
+    to authenticated
+     USING (true);
+
+CREATE POLICY "Ajouter technicien"
+    ON technicians FOR INSERT
+    to authenticated
+    WITH CHECK (true);
+
+CREATE POLICY "Modifier technicien"
+    ON technicians FOR UPDATE
+    to authenticated
+    USING (true)
+    WITH CHECK (true);
+
+CREATE POLICY "Lister les fournisseurs"
+    ON suppliers FOR SELECT
+    to authenticated
+    USING (true);
+
+CREATE POLICY "Ajouter un fournisseur"
+    ON suppliers FOR INSERT
+    to authenticated
+    WITH CHECK (true);
+
+CREATE POLICY "Modifier fournisseur"
+    ON suppliers FOR UPDATE
+    to authenticated
+    USING (true)
+    WITH CHECK (true);
+
+
+GRANT SELECT, INSERT, UPDATE ON tools TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON suppliers TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON technicians TO authenticated;
+GRANT SELECT, INSERT ON actions_give_tools TO authenticated;
