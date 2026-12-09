@@ -8,8 +8,6 @@ CREATE TABLE tools
 (
     id INT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
     label VARCHAR(100) NOT NULL,
-    supplier_id INT NOT NULL REFERENCES suppliers(id) ON DELETE RESTRICT,
-    reference_number VARCHAR(100) NOT NULL,
     type_tools VARCHAR(100) NOT NULL,
     -- NULL = stock non renseigné
     quantity_stock INT CHECK (quantity_stock >= 0),
@@ -17,6 +15,16 @@ CREATE TABLE tools
     in_stock BOOLEAN GENERATED ALWAYS AS (quantity_stock > 0) STORED,
     -- archivage : on ne supprime jamais un article
     is_removed BOOLEAN NOT NULL DEFAULT FALSE
+);
+
+CREATE TABLE tool_references
+(
+    id INT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+    tool_id INT NOT NULL REFERENCES tools(id) ON DELETE RESTRICT,
+    supplier_id INT NOT NULL REFERENCES suppliers(id) ON DELETE RESTRICT,
+    reference VARCHAR(100) NOT NULL,
+    price NUMERIC(10,2) NOT NULL CHECK (price >= 0),
+    UNIQUE (tool_id, supplier_id)
 );
 
 CREATE TABLE technicians
@@ -36,7 +44,7 @@ CREATE TABLE actions_give_tools
 );
 
 -- Un CHECK ne voit que sa propre ligne : le contrôle du stock passe par un trigger.
-CREATE FUNCTION give_tool() RETURNS TRIGGER LANGUAGE plpgsql AS $$
+CREATE OR REPLACE FUNCTION give_tool() RETURNS TRIGGER LANGUAGE plpgsql AS $$
 BEGIN
     UPDATE tools
        SET quantity_stock = quantity_stock - NEW.quantity_give
@@ -50,6 +58,7 @@ BEGIN
 END $$;
 
 ALTER TABLE actions_give_tools ENABLE ROW LEVEL SECURITY;
+ALTER TABLE tool_references ENABLE ROW LEVEL SECURITY;
 ALTER TABLE technicians ENABLE ROW LEVEL SECURITY;
 ALTER TABLE tools ENABLE ROW LEVEL SECURITY;
 ALTER TABLE suppliers ENABLE ROW LEVEL SECURITY;
@@ -69,6 +78,22 @@ CREATE POLICY "ajouter outil"
 
 CREATE POLICY "modifier outil"
     ON tools FOR UPDATE
+    to authenticated
+    USING (true)
+    WITH CHECK (true);
+
+CREATE POLICY "lister les références"
+    ON tool_references FOR SELECT
+    to authenticated
+    USING (true);
+
+CREATE POLICY "ajouter références"
+    ON tool_references FOR INSERT
+    to authenticated
+    WITH CHECK (true);
+
+CREATE POLICY "modifier références"
+    ON tool_references FOR UPDATE
     to authenticated
     USING (true)
     WITH CHECK (true);
@@ -117,6 +142,7 @@ CREATE POLICY "Modifier fournisseur"
 
 
 GRANT SELECT, INSERT, UPDATE ON tools TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON tool_references TO authenticated;
 GRANT SELECT, INSERT, UPDATE ON suppliers TO authenticated;
 GRANT SELECT, INSERT, UPDATE ON technicians TO authenticated;
 GRANT SELECT, INSERT ON actions_give_tools TO authenticated;
