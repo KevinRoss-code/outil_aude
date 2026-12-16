@@ -5,10 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Suivi du matériel</title>
 <link rel="stylesheet" href="style/style.css">
-<script src="js/app.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/connexion.js" defer></script>
+<!-- <script src="js/app.js" defer></script> -->
 </head>
 <body>
-<header>
+    <h1>Connexion</h1>
+    <div id="form-connexion">
+        <h2>Formulaire de connexion</h2>
+        <label for="login" id="loginLabel"> Votre login : </label><input type="text" placeholder="votre login" id="inputLogin">
+        <label for="login" id="loginPassword"> Votre mot de passe : </label><input type="password" placeholder="votre mot de passe" id="inputPassword">
+        <button id="sendLogin">Connexion</button>
+    </div>
+    <div>
+        <p id='errorMessage'></p>
+    </div>
+<!-- <header>
 <h1>Suivi du matériel <span class="mut" id="stats"></span></h1>
 <div class="bar">
 <input id="q" type="search" placeholder="Rechercher un article, une personne, un commentaire…">
@@ -20,6 +33,6 @@
 <input id="file" type="file" accept=".json" hidden>
 </div>
 </header>
-<main id="list"></main>
+<main id="list"></main> -->
 </body>
 </html>
