@@ -7,32 +7,36 @@
 <link rel="stylesheet" href="style/style.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="js/config.js" defer></script>
-<script src="js/connexion.js" defer></script>
+<script src="js/tools.js" defer></script>
+<script src="js/auth.js" defer></script>
 <!-- <script src="js/app.js" defer></script> -->
 </head>
 <body>
+<section id="loginForm" hidden>
     <h1>Connexion</h1>
-    <div id="form-connexion">
-        <h2>Formulaire de connexion</h2>
-        <label for="login" id="loginLabel"> Votre login : </label><input type="text" placeholder="votre login" id="inputLogin">
-        <label for="login" id="loginPassword"> Votre mot de passe : </label><input type="password" placeholder="votre mot de passe" id="inputPassword">
-        <button id="sendLogin">Connexion</button>
+    <label for="loginEmail">Votre email :</label>
+    <input type="email" placeholder="votre email" id="loginEmail" autocomplete="username">
+    <label for="loginPassword">Votre mot de passe :</label>
+    <input type="password" placeholder="votre mot de passe" id="loginPassword" autocomplete="current-password">
+    <button id="loginButton">Connexion</button>
+    <p id="errorMessage" role="alert"></p>
+</section>
+
+<div id="app" hidden>
+<header>
+    <div><button id="logoutButton">Déconnexion</button></div>
+    <h1>Suivi du matériel <span class="mut" id="stats"></span></h1>
+    <div class="bar">
+        <input id="q" type="search" placeholder="Rechercher un article, une personne, un commentaire…">
+        <select id="f"><option value="">Tous</option><option value="oui">Avons</option><option value="non">N'avons pas</option><option value="?">Non renseigné</option><option value="remis">Déjà remis</option></select>
+        <button id="add">+ Article</button>
+        <button id="csv">Export Excel (CSV)</button>
+        <button id="save">Sauvegarde</button>
+        <button id="load">Restaurer</button>
+        <input id="file" type="file" accept=".json" hidden>
     </div>
-    <div>
-        <p id='errorMessage'></p>
-    </div>
-<!-- <header>
-<h1>Suivi du matériel <span class="mut" id="stats"></span></h1>
-<div class="bar">
-<input id="q" type="search" placeholder="Rechercher un article, une personne, un commentaire…">
-<select id="f"><option value="">Tous</option><option value="oui">Avons</option><option value="non">N'avons pas</option><option value="?">Non renseigné</option><option value="remis">Déjà remis</option></select>
-<button id="add">+ Article</button>
-<button id="csv">Export Excel (CSV)</button>
-<button id="save">Sauvegarde</button>
-<button id="load">Restaurer</button>
-<input id="file" type="file" accept=".json" hidden>
-</div>
 </header>
-<main id="list"></main> -->
+<main id="list"></main>
+</div>
 </body>
 </html>
