@@ -19,9 +19,9 @@
     <label for="loginPassword">Votre mot de passe :</label>
     <input type="password" placeholder="votre mot de passe" id="loginPassword" autocomplete="current-password">
     <button id="loginButton">Connexion</button>
-    <p id="errorMessage" role="alert"></p>
+    
 </section>
-
+<p id="errorMessage" role="alert"></p>
 <div id="app" hidden>
 <header>
     <div><button id="logoutButton">Déconnexion</button></div>
@@ -36,36 +36,39 @@
         <input id="file" type="file" accept=".json" hidden>
     </div>
 </header>
-    <table id="tableTools">
-        <tr>
-            <th>
-                Outils
-            </th>
-            <th>
-                Stock
-            </th>
-            <th>
-                Prix n°1
-            </th>
-            <th>
-                Référence n°1
-            </th>
-            <th>
-                 Fournisseur n°1
-            </th>
-            <th>
-                Prix n°2
-            </th>
-            <th>
-                 Référence n°2
-            </th>
-            <th>
-                 Fournisseur n°2
-            </th>
-            <th>
-                 Type
-            </th>
-        </tr>
+    <table>
+        <thead>
+            <tr>
+                <th>
+                    Outils
+                </th>
+                <th>
+                    Stock
+                </th>
+                <th>
+                    Prix n°1
+                </th>
+                <th>
+                    Référence n°1
+                </th>
+                <th>
+                    Fournisseur n°1
+                </th>
+                <th>
+                    Prix n°2
+                </th>
+                <th>
+                    Référence n°2
+                </th>
+                <th>
+                    Fournisseur n°2
+                </th>
+                <th>
+                    Type
+                </th>
+            </tr>
+        </thead>
+        <tbody id="toolsBody"></tbody>
     </table>
 </div>
 </body>

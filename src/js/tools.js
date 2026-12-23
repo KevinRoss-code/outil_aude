@@ -1,20 +1,20 @@
 async function loadTools() {
-  const { data, error } = await client.from("tools").select("is_removed");
 
+  const { data, error } = await client.from("tools").select('label, type_tools, quantity_stock, tool_references(reference, price, suppliers(name_provide))').eq("is_removed", false);
+ 
   if (error) {
     document.getElementById("errorMessage").textContent = error.message;
     return;
   }
-  if(data != false){
-    const { data, error } = await client.from("tools").select('label, type_tools, quantity_stock, tool_references(reference, price, suppliers(name_provide))');
-    renderTools(data)
-  }
-  
+  renderTools(data)
+   
 }
 
 function renderTools(tools){
  
-  const list = document.getElementById('tableTools')
+  const list = document.getElementById('toolsBody')
+  //evite les doublons à la connexion
+  list.replaceChildren()
   tools.forEach(element => {
     const tr = document.createElement("tr")
     const td1 = document.createElement("td")
